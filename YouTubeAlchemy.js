@@ -6146,6 +6146,10 @@
             display: none !important;
         }
 
+        .CentAnni-style-hide-watched-videos-global ytd-browse[page-subtype="history"] yt-lockup-view-model:has(yt-thumbnail-overlay-progress-bar-view-model) {
+            display: flex !important;
+        }
+
         .CentAnni-style-hide-most-relevant ytd-browse[page-subtype="subscriptions"][role="main"] {
             ytd-rich-section-renderer:nth-child(n + 2 of ytd-rich-section-renderer):nth-child(-n + 3 of ytd-rich-section-renderer):not(:has(ytd-rich-shelf-renderer[is-shorts])) {
                 display: none;
@@ -8169,10 +8173,10 @@
             form.appendChild(hideWatchedGlobal);
 
             // css version
-            form.appendChild(createCheckboxField('Hide Watched Videos Regardless of Progress Everywhere (default: off)', 'videosHideWatchedGlobal', USER_CONFIG.videosHideWatchedGlobal));
+            form.appendChild(createCheckboxField('Hide Watched Videos Regardless of Progress | On All Pages Except the "Watch history" Page (default: off)', 'videosHideWatchedGlobal', USER_CONFIG.videosHideWatchedGlobal));
 
             // hide watched only on home
-            form.appendChild(createCheckboxField('Hide Watched Videos Regardless of Progress Only on the Home Page (default: off)', 'videosHideWatched', USER_CONFIG.videosHideWatched));
+            form.appendChild(createCheckboxField('Hide Watched Videos Regardless of Progress | Only on the Home Page (default: off)', 'videosHideWatched', USER_CONFIG.videosHideWatched));
 
             // info for hiding watched videos
             const descriptionHideWatchedVideos = document.createElement('small');
