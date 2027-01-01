@@ -463,8 +463,8 @@ Offers various options to customize the layout and functionality of YouTube.
 <br>
 <p align="center"><strong>Hide Watched Videos</strong></p>
 
-  - Hide Watched Videos Regardless of Progress Everywhere
-  - Hide Watched Videos Regardless of Progress Only on the Home Page
+  - Hide Watched Videos Regardless of Progress, On All Pages Except the "Watch history" Page
+  - Hide Watched Videos Regardless of Progress, Only on the Home Page
   - Pick a Percentage to Hide Videos on
     - Home Page
     - Subscription Page
@@ -596,7 +596,7 @@ _Support is a work in progress. Languages may have limited functionality. If a s
 <br>
 
 ## 📜 Changelog
-- **12.7**: improvements and adjustments for YouTube DOM changes; new feature: Show Only Top-Level Buttons and Add Save Button
+- **12.7**: improvements and adjustments for YouTube DOM changes; feature changed: "Hide Watched Videos Regardless of Progress" no longer hides videos on the Watch history page; new feature: Show Only Top-Level Buttons and Add Save Button
 - **12.6**: bug fixes and improvements; new feature: Default Subscriptions Page Filter (All, Live, Upcoming, Videos) — can be found under "Color Code Videos"
 - **12.5.2**: bug fix
 - **12.5.1**: bug fixes, improvements, and adjustments for YouTube DOM changes
