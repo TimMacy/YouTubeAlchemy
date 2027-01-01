@@ -3,7 +3,7 @@
 // @description  Swiss Army knife for YouTube with 250+ features to bring the focus back to what matters most on YouTube: watching videos. Options are accessible via settings panels. Features include playback speed control with per-channel settings and miniplayer support, default channel page, set video quality, transcript export, preferred audio and subtitle languages, hiding Shorts, square design, auto-theater mode, remaining time adjusted for playback speed, and persistent progress bar with chapter markers
 // @author       Tim Macy
 // @license      AGPL-3.0-or-later
-// @version      12.6.1
+// @version      12.7
 // @namespace    TimMacy.YouTubeAlchemy
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
 // @match        https://*.youtube.com/*
@@ -19,9 +19,9 @@
 
 /************************************************************************
 *                                                                       *
-*                    Copyright © 2026 Tim Macy                          *
+*                    Copyright © 2027 Tim Macy                          *
 *                    GNU Affero General Public License v3.0             *
-*                    Version: 12.6.1 - YouTube Alchemy                  *
+*                    Version: 12.7 - YouTube Alchemy                    *
 *                                                                       *
 *             Visit: https://github.com/TimMacy                         *
 *                                                                       *
@@ -1039,7 +1039,27 @@
                 background: var(--yt-base-background);
             }
 
+            #guide[persistent][mini-guide-transition-enabled] {
+                top: 0;
+
+                &[mini-guide-transition="collapse"] {
+                    display: none;
+                }
+
+                #guide-content {
+                    clip-path: none;
+
+                    > #header {
+                        margin-top: 0;
+                    }
+                }
+            }
+
             #guide-wrapper {
+                #guide-content {
+                    transition-duration: 1ms;
+                }
+
                 .CentAnni-btn-wrapper {
                     margin-left: auto;
                     margin-right: 12px;
@@ -2183,6 +2203,7 @@
             .CentAnni-playback-speed-button {
                 outline: none;
                 cursor: pointer;
+                width: fit-content !important;
                 -webkit-user-select: none;
                 -moz-user-select: none;
                 -ms-user-select: none;
@@ -2496,6 +2517,10 @@
             ytd-watch-flexy[role="main"]:not([fullscreen]) #panels ytd-engagement-panel-section-list-renderer.ytd-watch-flexy[target-id=engagement-panel-structured-description] {
                 background: transparent;
                 padding-left: 10px;
+
+                yt-floating-button-view-model.ytFloatingButtonViewModelHost {
+                    display: none;
+                }
             }
 
             ytd-watch-flexy[role="main"]:not([fullscreen]) ytd-structured-description-content-renderer[engagement-panel] #items.ytd-structured-description-content-renderer {
@@ -2673,6 +2698,14 @@
                         color: #0f0f0f;
                     }
 
+                    #description.ytd-watch-metadata {
+                        margin-top: 0;
+
+                        #CentAnni-chapter-title {
+                            margin-top: 7px;
+                        }
+                    }
+
                     #container.ytd-playlist-panel-renderer {
                         max-height: var(--ytd-watch-flexy-panel-max-height) !important;
 
@@ -2836,10 +2869,6 @@
                     }
                 }
 
-                #description.ytd-watch-metadata:not(:has(#CentAnni-chapter-title)) {
-                    margin-top: 0;
-                }
-
                 #title > ytd-badge-supported-renderer:not([hidden]) {
                     position: absolute;
                     margin-left: 5px;
@@ -2854,6 +2883,16 @@
 
                 #above-the-fold:has(> #title-row > #title > ytd-badge-supported-renderer:not([hidden]) path[d^="M19"]) {
                     margin-bottom: 15px;
+                }
+
+                #CentAnni-style-save-btn {
+                    width: 40px;
+                    margin-left: 8px;
+                    padding: unset !important;
+                }
+
+                #primary #actions :is(#flexible-item-buttons, #button-shape) {
+                    display: none;
                 }
 
                 &[fullscreen] {
@@ -3465,6 +3504,10 @@
                     -ms-user-select: none;
                     user-select: none;
                     cursor: default;
+
+                    &.hidden {
+                        opacity: 0;
+                    }
                 }
 
                 #CentAnni-chapter-title span {
@@ -4151,6 +4194,31 @@
             #center.ytd-masthead {
                 flex: 0 1 38.76dvw;
                 margin: 0 8px;
+
+                /* Ask YouTube change */
+                yt-searchbox[role="search"].ytSearchboxComponentHostUnified {
+                    margin: 0;
+
+                    button[aria-label][title] {
+                        border-radius: 20px !important;
+                    }
+
+                    .ytSearchboxComponentInputWrapper {
+                        border-radius: 0;
+                    }
+
+                        .ytSearchboxComponentInputContainer {
+                            border-radius: 0;
+
+                            .ytSearchboxComponentInputBoxHasFocus {
+                                padding: 0 0 0 7px;
+                            }
+                        }
+                }
+            }
+
+            .ytSearchboxComponentActions {
+                gap: 4px;
             }
 
             .YtSearchboxComponentInputBox,
@@ -4230,6 +4298,7 @@
             .smartimation__border,
             .ytp-progress-bar-end,
             ytd-thumbnail::before,
+            .ytdGhostCardThumbnail,
             .ytp-offline-slate-bar,
             .ytSubThreadConnection,
             .snackbarViewModelHost,
@@ -4263,6 +4332,7 @@
             ytd-author-comment-badge-renderer,
             .ytp-modern-videowall-still-image,
             .ytp-modern-videowall-still:hover,
+            .ytCardViewModelCardViewModelInner,
             #player.skeleton.flexy #player-api,
             .text-shell.ytd-ghost-grid-renderer,
             #home-page-skeleton .rich-thumbnail,
@@ -4271,6 +4341,7 @@
             .badge.ytd-badge-supported-renderer,
             .yt-spec-button-shape-next--size-xs,
             .ytVideoAttributeViewModelImageLarge,
+            .ytLightContainerShapeMarginContainer,
             .ytVideoAttributeViewModelHeroSection,
             .ytNotificationMultiActionRendererHost,
             .animated-action__background-container,
@@ -4357,6 +4428,7 @@
             ytd-rich-metadata-renderer,
             .ytSheetViewModelContextual,
             .ytSpecButtonShapeNextSizeM,
+            .ytSpecButtonShapeNextSizeL,
             yt-chip-cloud-chip-renderer,
             ytd-multi-page-menu-renderer,
             .ytSpecButtonShapeNextSizeXs,
@@ -4375,6 +4447,7 @@
             .dropdown-content.tp-yt-paper-menu-button,
             #chip-container.yt-chip-cloud-chip-renderer,
             ytd-backstage-post-renderer[uses-full-lockup],
+            .ytdFeedCustomizationFormViewModelInputContainer,
             .ytSegmentedLikeDislikeButtonViewModelLightShape,
             #endpoint.yt-simple-endpoint.ytd-guide-entry-renderer,
             ytd-backstage-post-dialog-renderer[is-creation-dialog],
@@ -4472,6 +4545,12 @@
                 #icon-button #interaction .yt-interaction {
                     border-radius: 50% !important;
                 }
+
+                .ytLightContainerShapeIsWide .ytLightContainerShapeMarginContainer {
+                    margin: 0;
+                    border-radius: 0;
+                    clip-path: none;
+                }
             }
 
             .yt-spec-button-shape-next--size-m.yt-spec-button-shape-next--segmented-start {
@@ -4517,7 +4596,8 @@
                 }
 
                 .ytwYouChatChipsDataChip,
-                .ytChatUserTurnViewModelTextContainer {
+                .ytChatUserTurnViewModelTextContainer,
+                .ytSuggestedPromptViewModelPromptCard.ytSuggestedPromptViewModelPromptCard {
                     border-radius: 0 7px 0 0;
                 }
             }
@@ -4680,7 +4760,7 @@
                     --ytd-rich-grid-content-offset-top: 56px;
                 }
 
-                ytd-rich-item-renderer[rendered-from-rich-grid] {
+                ytd-rich-item-renderer.ytdRichItemRendererHost {
                     margin: 0 !important;
                 }
 
@@ -4707,6 +4787,10 @@
                     border-radius: 50% !important;
                 }
 
+                .ytdFeedCustomizationFormViewModelHost button.ytSpecButtonShapeNextMono.ytSpecButtonShapeNextText:hover {
+                    border-radius: inherit !important;
+                }
+
                 .yt-lockup-metadata-view-model {
                     margin-bottom: 5px;
                     min-height: 77px;
@@ -4717,7 +4801,7 @@
                     --ytd-border-space: 0px;
                 }
 
-                ytd-rich-item-renderer[rendered-from-rich-grid] {
+                ytd-rich-item-renderer.ytdRichItemRendererHost {
                     --ytd-rich-item-row-usable-width: calc(100% - var(--ytd-rich-grid-gutter-margin) * var(--ytd-rich-grid-items-per-row) + var(--ytd-rich-grid-gutter-margin) - var(--ytd-border-space));
                     width: calc(var(--ytd-rich-item-row-usable-width)/var(--ytd-rich-grid-items-per-row));
                 }
@@ -4766,7 +4850,7 @@
                     flex-direction: row;
                 }
 
-                ytd-rich-item-renderer[rendered-from-rich-grid] {
+                ytd-rich-item-renderer.ytdRichItemRendererHost {
                     margin: 0 !important;
                 }
 
@@ -4852,6 +4936,43 @@
                     backdrop-filter: blur(8px);
                     border-radius: 2px;
                     z-index: 2025;
+                }
+
+                #selected-chip-content {
+                    .ytdAiResponseBoxViewModelAiResponseBoxContentCustomFeedShowChips {
+                        margin: 0;
+                        padding: 0;
+                    }
+
+                    .ytChipsShelfViewModelChipsShelfContent {
+                        margin-bottom: 0;
+                    }
+
+                    .ytdAiResponseBoxViewModelAiResponseBoxContentCustomFeed {
+                        height: 50px;
+                    }
+
+                    .ytdFeedCustomizationFormViewModelInputContainer {
+                        margin: 0 0 5px;
+                        max-width: 60dvw;
+                    }
+
+                    .ytdFeedCustomizationFormViewModelResponseContainer {
+                        button.ytSpecButtonShapeNextSizeL {
+                            height: 35px;
+                            font-size: 1.5rem;
+                            line-height: 2rem;
+                        }
+                    }
+
+                    .ytdFeedCustomizationFormViewModelInputContainerHighlighted {
+                        outline: none;
+                        border: 1px solid #1c62b9;
+                    }
+
+                    .ytdFeedCustomizationFormViewModelTextArea {
+                        height: 40px
+                    }
                 }
             }
 
@@ -5005,6 +5126,10 @@
 
                 .ytLockupViewModelMetadata {
                     margin-left: 5px;
+                }
+
+                .ytLightContainerShapeMarginContainer {
+                    margin: 0;
                 }
             }
 
@@ -5323,6 +5448,7 @@
                 height: 36px;
             }
 
+            #CentAnni-style-save-btn,
             #voice-search-button button,
             #trailing-button.ytd-playlist-panel-renderer,
             .ytSpecButtonShapeNextSizeM.ytSpecButtonShapeNextIconButton {
@@ -5330,8 +5456,9 @@
             }
 
             .ytIconWrapperHost,
-            .ytp-popup.ytp-settings-menu,
             #CentAnni-watch-history-btn,
+            .ytp-popup.ytp-settings-menu,
+            #CentAnni-style-save-btn svg,
             .yt-list-item-view-model__accessory,
             .guide-icon.ytd-guide-entry-renderer,
             yt-icon.ytd-menu-navigation-item-renderer,
@@ -5564,6 +5691,10 @@
 
             .CentAnni-style-old-video {
                 --CentAnni-videoOverlay: var(--oldVideo, var(--yt-spec-background));
+            }
+
+            ytd-feed-filter-chip-bar-renderer[has-selected-chip-content]:not([not-sticky]) {
+                margin-bottom: 0;
             }
         }
 
@@ -5915,9 +6046,9 @@
         .CentAnni-style-lnb-hide-home-btn tp-yt-app-drawer#guide #sections a#endpoint[href="/"],
         .CentAnni-style-hide-shorts-lnb tp-yt-app-drawer#guide #sections a#endpoint[title="Shorts"],
         .CentAnni-style-lnb-hide-help-btn tp-yt-app-drawer#guide #sections a#endpoint[title="Help"],
-        .CentAnni-style-lnb-hide-you-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/feed/you"],
+        .CentAnni-style-lnb-hide-you-btn tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections a#endpoint[href^="/feed/you"],
         .CentAnni-style-lnb-hide-gaming-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/gaming"],
-        .CentAnni-style-lnb-hide-hype-btn tp-yt-app-drawer#guide #sections a#endpoint[href="/feed/hype"],
+        .CentAnni-style-lnb-hide-hype-btn tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections a#endpoint[href="/feed/hype"],
         .CentAnni-style-lnb-hide-settings-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/account"],
         .CentAnni-style-lnb-hide-podcasts-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/podcasts"],
         .CentAnni-style-lnb-hide-yt-premium-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/premium"],
@@ -5933,9 +6064,9 @@
         .CentAnni-style-lnb-hide-your-podcasts-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/feed/podcasts"],
         .CentAnni-style-lnb-hide-report-history-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/reporthistory"],
         .CentAnni-style-lnb-hide-liked-videos-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/playlist?list=LL"],
-        .CentAnni-style-lnb-hide-memberships-btn tp-yt-app-drawer#guide #sections a#endpoint[href="/channel_memberships"],
+        .CentAnni-style-lnb-hide-memberships-btn tp-yt-app-drawer#guide ytd-guide-renderer #sections a#endpoint[href="/channel_memberships"],
         .CentAnni-style-lnb-hide-subscriptions-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/feed/subscriptions"],
-        .CentAnni-style-lnb-hide-courses-explore-btn tp-yt-app-drawer#guide #sections a#endpoint[href="/feed/courses_destination"],
+        .CentAnni-style-lnb-hide-courses-explore-btn tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections a#endpoint[href="/feed/courses_destination"],
         .CentAnni-style-lnb-hide-yt-music-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="https://music.youtube.com/"],
         .CentAnni-style-lnb-hide-yt-kids-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="https://www.youtubekids.com/"],
         .CentAnni-style-lnb-hide-yt-studio-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="https://studio.youtube.com/"],
@@ -5946,16 +6077,18 @@
         .CentAnni-style-lnb-hide-fashion-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/channel/UCrpQ4p1Ql_hG8rKXIKM1MOQ"],
         .CentAnni-style-lnb-hide-learning-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="/channel/UCtFRv9O2AHqOZjjynzrv-xg"],
         .CentAnni-style-lnb-hide-videos-btn tp-yt-app-drawer#guide #sections a#endpoint[href^="https://studio.youtube.com/channel/"],
-        .CentAnni-style-lnb-hide-you-section tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/feed/history"]),
-        .CentAnni-style-lnb-hide-penultimate-section tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/reporthistory"]),
-        .CentAnni-style-lnb-hide-subscriptions-section tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/feed/subscriptions"]),
-        .CentAnni-style-lnb-hide-more-section tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="https://www.youtubekids.com/"]),
-        .CentAnni-style-lnb-hide-your-channel tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/feed/you"]) a#endpoint[href^="/@"],
-        .CentAnni-style-lnb-hide-subscriptions-title tp-yt-app-drawer#guide #sections ytd-guide-collapsible-section-entry-renderer:has(a#endpoint[href^="/feed/subscriptions"]),
-        .CentAnni-style-lnb-hide-explore-section tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]),
-        .CentAnni-style-lnb-hide-explore-title tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]) > h3 > #guide-section-title,
-        .CentAnni-style-lnb-hide-more-title tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="https://studio.youtube.com/"]) > h3 > #guide-section-title:not([is-empty]),
-        .CentAnni-style-lnb-hide-more-btn tp-yt-app-drawer#guide #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/feed/subscriptions"]) > #items > ytd-guide-collapsible-entry-renderer > #expander-item,
+        .CentAnni-style-lnb-hide-you-section tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/feed/history"]),
+        .CentAnni-style-lnb-hide-penultimate-section tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/reporthistory"]),
+        .CentAnni-style-lnb-hide-subscriptions-section tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/feed/subscriptions"]),
+        .CentAnni-style-lnb-hide-more-section tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="https://www.youtubekids.com/"]),
+        .CentAnni-style-lnb-hide-your-channel tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/feed/you"]) a#endpoint[href^="/@"],
+        .CentAnni-style-lnb-hide-subscriptions-title tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections ytd-guide-collapsible-section-entry-renderer:has(a#endpoint[href^="/feed/subscriptions"]),
+        .CentAnni-style-lnb-hide-explore-section tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]),
+        .CentAnni-style-lnb-hide-explore-title tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]) > h3 > #guide-section-title,
+        .CentAnni-style-lnb-hide-more-title tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="https://www.youtubekids.com/"]) > h3 > #guide-section-title:not([is-empty]),
+        .CentAnni-style-lnb-hide-more-btn tp-yt-app-drawer#guide ytd-guide-renderer:not([fox-layout]) #sections > ytd-guide-section-renderer:has(> #items a#endpoint[href^="/feed/subscriptions"]) > #items > ytd-guide-collapsible-entry-renderer > #expander-item,
+        /* new Guide layout */
+        .CentAnni-style-lnb-hide-more-section tp-yt-app-drawer#guide ytd-guide-renderer[fox-layout] #sections ytd-guide-collapsible-section-entry-renderer:has(a#endpoint[href^="https://www.youtubekids.com/"]),
         /* display none */
         .CentAnni-marked-watched,
         .CentAnni-style-playlist-hide-menu,
@@ -6219,7 +6352,7 @@
                 justify-self: end;
                 margin: 11px 16px 5px 0;
                 padding: 0;
-                opacity: .3;
+                opacity: .2;
                 height: 40px;
                 width: 40px;
                 font-size: 18px;
@@ -6523,6 +6656,7 @@
         playProgressColor: false,
         videoTabView: true,
         toggleTheaterModeBtn: true,
+        onlySave2Btn: false,
         tabViewChapters: true,
         showNextPLVideo: false,
         noAnimation: false,
@@ -7237,8 +7371,8 @@
         copyright.href = 'https://github.com/TimMacy';
         copyright.target = '_blank';
         copyright.rel = 'noopener';
-        copyright.textContent = '© 2024–2026 Tim Macy';
-        copyright.title = 'Copyright © 2024–2026 Tim Macy';
+        copyright.textContent = '© 2024–2027 Tim Macy';
+        copyright.title = 'Copyright © 2024–2027 Tim Macy';
         copyright.classList.add('CentAnni-copyright');
 
         // Save, Reset, and Cancel Buttons
@@ -7797,6 +7931,9 @@
 
             // toggle theater mode w/ active tab
             form.appendChild(createCheckboxField('Toggle Theater Mode by Clicking the Active Tab (default: on)', 'toggleTheaterModeBtn', USER_CONFIG.toggleTheaterModeBtn));
+
+            // add save button under videos
+            form.appendChild(createCheckboxField('Show Only Top-Level Buttons and Add Save Button | Only Works with Tab View Enabled (default: off)', 'onlySave2Btn', USER_CONFIG.onlySave2Btn));
 
             // show chapters - only in tab view
             form.appendChild(createCheckboxField('Show Chapters Under Videos | Only Works with Tab View Enabled (default: on)', 'tabViewChapters', USER_CONFIG.tabViewChapters));
@@ -8790,6 +8927,7 @@
             USER_CONFIG.hideLatestPosts = subPanelCustomCSS.elements.hideLatestPosts.checked;
             USER_CONFIG.videoTabView = subPanelCustomCSS.elements.videoTabView.checked;
             USER_CONFIG.toggleTheaterModeBtn = subPanelCustomCSS.elements.toggleTheaterModeBtn.checked;
+            USER_CONFIG.onlySave2Btn = subPanelCustomCSS.elements.onlySave2Btn.checked;
             USER_CONFIG.tabViewChapters = subPanelCustomCSS.elements.tabViewChapters.checked;
             USER_CONFIG.showNextPLVideo = subPanelCustomCSS.elements.showNextPLVideo.checked;
             USER_CONFIG.noAnimation = subPanelCustomCSS.elements.noAnimation.checked;
@@ -9950,6 +10088,7 @@
         currentActiveTab = null;
         let mastheadWidthTimer;
         let tabElements = [];
+        let chapterTitleEl;
         let subheaderDiv;
         let nextVidInfo;
         let isDefault;
@@ -10055,6 +10194,7 @@
                 isTheaterMode = true;
 
                 if (tabElementById[currentActiveTab]?.classList.contains('active')) lastActiveTab = currentActiveTab;
+                if (currentActiveTab === 'tab-4' && chapterTitleEl) chapterTitleEl.classList.remove('hidden');
                 tabElements.forEach(obj => obj.element.classList.remove('active'));
                 currentActiveTab = null;
 
@@ -10177,6 +10317,7 @@
 
             if (tabId === 'tab-4') {
                 if (!chapterPanel?.isConnected) return;
+                chapterTitleEl?.classList.toggle('hidden', show);
                 if (show) openChapters();
                 else runInPage(() => (document.querySelector('ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"], ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-auto-chapters"]')).visibility = "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN");
                 return;
@@ -10289,6 +10430,35 @@
         const oldDiv = watchFlexyElement.querySelector('.CentAnni-tabView');
         oldDiv ? oldDiv.replaceWith(newDiv) : secondaryElement.insertBefore(newDiv, secondaryElement.firstChild);
 
+        // adding own save btn to video pages and open YouTube's "Save to" panel when clicked
+        const saveBtn = () => {
+            const container = watchFlexyElement.querySelector('#primary #actions #top-level-buttons-computed');
+            const BTN_CLASS = (watchFlexyElement.querySelector('#notification-preference-button button') ?? watchFlexyElement.querySelector('#top-row.ytd-watch-metadata button[aria-label="Share"]'))?.className ?? '';
+            if (!container) return;
+
+            const saveBtnID = 'CentAnni-style-save-btn';
+            document.getElementById(saveBtnID)?.remove();
+
+            const save2Btn = document.createElement('button');
+            save2Btn.appendChild(createIcon(saveIcon));
+            save2Btn.className = `${BTN_CLASS} CentAnni-btn-feedback-shape`;
+            save2Btn.id = saveBtnID;
+            save2Btn.title = 'Save video to...';
+            save2Btn.ariaLabel = 'Save video to...';
+            save2Btn.tabIndex = 0;
+            save2Btn.onclick = (e) => {
+                const params = btoa('\xfa\x06\x0f\x0a\x0b' + videoID + '\x28\x04').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                appElement.handleCommandWithCommandHandler({
+                    showSheetCommand: {
+                        panelLoadingStrategy: { requestTemplate: { panelId: 'PAadd_to_playlist', params } },
+                        contextualSheetPresentationConfig: { expandToFullWidth: true }
+                    }
+                }, save2Btn);
+            };
+
+            container.appendChild(save2Btn);
+        };
+
         //  clean up
         cleanupTabView = () => {
             subheaderDiv.onclick = null;
@@ -10315,11 +10485,12 @@
         // initiation
         updateTabView();
         if (isFullscreen) fullscreenCheck();
+        if (USER_CONFIG.onlySave2Btn) saveBtn();
         document.addEventListener('fullscreenchange', fullscreenCheck);
         document.addEventListener('yt-set-theater-mode-enabled', updateTabView);
         if (USER_CONFIG.maxPanelHeight) window.addEventListener('resize', checkMastheadWidth);
-        if (USER_CONFIG.tabViewChapters && hasChapterPanel) requestIdleCallback(() => chapterTitles());
         if (USER_CONFIG.showNextPLVideo && watchFlexyElement.hasAttribute('playlist')) getNextPLVideo();
+        if (USER_CONFIG.tabViewChapters && hasChapterPanel) requestIdleCallback(() => { chapterTitles(); chapterTitleEl = document.getElementById('CentAnni-chapter-title'); if (currentActiveTab === 'tab-4' && chapterTitleEl) chapterTitleEl.classList.add('hidden'); });
     }
 
     // add chapter titles under videos
@@ -11743,6 +11914,7 @@
     const playlistDirectionIconUp = 'M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6 1.41 1.41z';
     const playlistDirectionIconDown = 'M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z';
     const guideIcon = 'M20 5H4a1 1 0 000 2h16a1 1 0 100-2Zm0 6H4a1 1 0 000 2h16a1 1 0 100-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Z';
+    const saveIcon = 'M19 2H5a2 2 0 00-2 2v16.887c0 1.266 1.382 2.048 2.469 1.399L12 18.366l6.531 3.919c1.087.652 2.469-.131 2.469-1.397V4a2 2 0 00-2-2ZM5 20.233V4h14v16.233l-6.485-3.89-.515-.309-.515.309L5 20.233Z';
     const playlistIcon = 'M3.75 5c-.414 0-.75.336-.75.75s.336.75.75.75h16.5c.414 0 .75-.336.75-.75S20.664 5 20.25 5H3.75Zm0 4c-.414 0-.75.336-.75.75s.336.75.75.75h16.5c.414 0 .75-.336.75-.75S20.664 9 20.25 9H3.75Zm0 4c-.414 0-.75.336-.75.75s.336.75.75.75h8.5c.414 0 .75-.336.75-.75s-.336-.75-.75-.75h-8.5Zm8.5 4c.414 0 .75.336.75.75s-.336.75-.75.75h-8.5c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h8.5Zm3.498-3.572c-.333-.191-.748.05-.748.434v6.276c0 .384.415.625.748.434L22 17l-6.252-3.572Z';
     const playbackSpeedIcon = 'M10,8v8l6-4L10,8L10,8z M6.3,5L5.7,4.2C7.2,3,9,2.2,11,2l0.1,1C9.3,3.2,7.7,3.9,6.3,5z M5,6.3L4.2,5.7C3,7.2,2.2,9,2,11 l1,.1C3.2,9.3,3.9,7.7,5,6.3z M5,17.7c-1.1-1.4-1.8-3.1-2-4.8L2,13c0.2,2,1,3.8,2.2,5.4L5,17.7z M11.1,21c-1.8-0.2-3.4-0.9-4.8-2 l-0.6,.8C7.2,21,9,21.8,11,22L11.1,21z M22,12c0-5.2-3.9-9.4-9-10l-0.1,1c4.6,.5,8.1,4.3,8.1,9s-3.5,8.5-8.1,9l0.1,1 C18.2,21.5,22,17.2,22,12z';
     const historyIconOn = 'M12 1a11 11 0 00-7.778 18.778A11.002 11.002 0 0022.163 7.79 11 11 0 0012 1Zm0 2a9 9 0 016.364 2.636A9 9 0 015.636 18.364 9.001 9.001 0 0112 3Zm5 9L9 7.2v9.6l8-4.8Z';
@@ -12008,9 +12180,9 @@
                 for (const mutation of mutations) {
                     for (const node of mutation.addedNodes) {
                         if (node.nodeType !== 1) continue;
-                        if (node.matches && node.matches('ytd-rich-item-renderer[rendered-from-rich-grid]')) videosToProcess.add(node);
+                        if (node.matches && node.matches('ytd-rich-item-renderer.ytdRichItemRendererHost')) videosToProcess.add(node);
                         if (node.querySelectorAll) {
-                            const nestedVideos = node.querySelectorAll('ytd-rich-item-renderer[rendered-from-rich-grid]');
+                            const nestedVideos = node.querySelectorAll('ytd-rich-item-renderer.ytdRichItemRendererHost');
                             nestedVideos.forEach(video => videosToProcess.add(video));
                         }
                     }
@@ -12150,7 +12322,7 @@
         // wait for content to load
         await new Promise(resolve => {
             const check = () => {
-                const videoElement = subscriptionPage.querySelector('ytd-rich-item-renderer[rendered-from-rich-grid] .lockup.ytd-rich-item-renderer > div:not(.ytDismissibleItemReplacedContent)');
+                const videoElement = subscriptionPage.querySelector('ytd-rich-item-renderer.ytdRichItemRendererHost yt-lockup-view-model.ytdRichItemRendererLockup > div:not(.ytDismissibleItemReplacedContent)');
                 const videoBadge = videoElement?.querySelector('.ytThumbnailBadgeViewModelHost');
                 if (videoBadge?.childElementCount > 0) {
                     videoElementObserver.disconnect();
@@ -12164,7 +12336,7 @@
             check();
         });
 
-        const videoContainers = subscriptionPage.querySelectorAll('ytd-rich-item-renderer[rendered-from-rich-grid]');
+        const videoContainers = subscriptionPage.querySelectorAll('ytd-rich-item-renderer.ytdRichItemRendererHost:not([style*="display: none"])');
         if (!videoContainers.length) return;
 
         // helper function to check if a video is live or upcoming
