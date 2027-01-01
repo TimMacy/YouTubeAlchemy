@@ -386,6 +386,7 @@ Offers various options to customize the layout and functionality of YouTube.
 
   - Tab View on Video Page
   - Toggle Theater Mode by Clicking the Active Tab
+  - Show Only Top-Level Buttons and Add Save Button, Only Works with Tab View Enabled
   - Show Chapters Under Videos, Only Works with Tab View Enabled
   - Show Next Playlist Video Video in Default View, Only Works with Tab View Enabled
   - Max Panel Height in Default View, Only Works with Tab View Enabled
@@ -589,9 +590,13 @@ _Support is a work in progress. Languages may have limited functionality. If a s
 > [!IMPORTANT]
 > The userscript requires access to YouTube's JavaScript context and will not work in an isolated execution context.
 
+> [!TIP]
+> To open the settings panel in case the settings button isn't visible, enter `document.getElementById('transcript-settings-btn').click();` into the JavaScript Console and press Return.
+
 <br>
 
 ## 📜 Changelog
+- **12.7**: improvements and adjustments for YouTube DOM changes; new feature: Show Only Top-Level Buttons and Add Save Button
 - **12.6**: bug fixes and improvements; new feature: Default Subscriptions Page Filter (All, Live, Upcoming, Videos) — can be found under "Color Code Videos"
 - **12.5.2**: bug fix
 - **12.5.1**: bug fixes, improvements, and adjustments for YouTube DOM changes
